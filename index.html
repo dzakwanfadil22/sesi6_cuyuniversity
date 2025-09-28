@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Sesi 6</title>
+  </head>
+  <body>
+    <div class="container">
+      <nav>
+        <a href="" id="home">HOME</a>
+        <a onclick="darkMode()" id="mode">MODE - DARK</a>
+        <a onclick="loveMode()" id="mode1">MODE - CINTA</a>
+      </nav>
+      <h1>CUY UNIVERSITY</h1>
+      <p class="info" id="info"></p>
+      <p class="infoo" id="infoo"></p>
+    </div>
+
+    /--initializing function
+    <script>
+      let body = document.body;
+      let info = document.getElementById("info");
+      let mode = document.getElementById("mode");
+      let home = document.getElementById("home");
+
+      const darkLimit = 5;
+      let darkCounter = 0;
+      let darkRemainingLeft;
+
+      function darkMode() {
+
+        infoo.textContent = "";
+
+        if (darkRemainingLeft == 1) {
+          info.textContent = "JATAH FITUR DARK MODE HABIS";
+          mode.style.display = "none";
+          home.textContent = "RESTART";
+          return;
+        }
+
+        darkCounter += 1;
+        darkRemainingLeft = darkLimit - darkCounter;
+
+        //render ke info element
+        info.textContent = `Dark Mode dipakai ${darkCounter}x, tersisa ${darkRemainingLeft}`;
+
+        body.classList.toggle("dark");
+
+        if (body.classList.contains("dark")) {
+          mode.textContent = "MODE - LIGHT";
+        } else {
+          mode.textContent = "MODE - DARK"
+        }
+      }
+
+      //love mode
+      let infoo = document.getElementById("infoo");
+      let mode1 = document.getElementById("mode1");
+
+      const loveLimit = 5;
+      let loveCounter = 0;
+      let loveRemainingLeft;
+
+      function loveMode() {
+
+        info.textContent = "";
+
+        if (loveRemainingLeft == 1) {
+          infoo.textContent = "JATAH FITUR LOVE MODE HABIS";
+          mode1.style.display = "none";
+          home.textContent = "RESTART";
+          return;
+        }
+
+        loveCounter += 1;
+        loveRemainingLeft = loveLimit - loveCounter;
+
+        //render ke info element
+        infoo.textContent = `love Mode dipakai ${loveCounter}x, tersisa ${loveRemainingLeft}`;
+
+        body.classList.toggle("love");
+
+        if (body.classList.contains("love")) {
+          mode1.textContent = "MODE - NORMAL";
+        }else {
+          mode1.textContent = "MODE - CINTA";
+        }
+      }
+    </script>
+  </body>
+</html>
